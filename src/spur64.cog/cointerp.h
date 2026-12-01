@@ -21,16 +21,17 @@
 # define NeverInline /*empty*/
 #endif
 
-extern sqInt vmIsOwned(void);
 extern sqInt accessorDepthForPrimitiveIndex(sqInt primIndex);
 extern usqInt argumentCountAddress(void);
 extern void callForCogCompiledCodeCompaction(void);
 extern void ceActivateFailingPrimitiveMethod(sqInt aPrimitiveMethod);
+extern sqInt ceBaseFrameReturn(sqInt returnValue);
 #if IMMUTABILITY
 extern sqInt ceCannotAssignTowithIndexvalueToAssign(sqInt immutableObject, sqInt index, sqInt valueToAssign);
 #endif /* IMMUTABILITY */
 extern sqInt ceCannotResume(void);
 extern void ceCheckAndMaybeRetryPrimitive(sqInt primIndex);
+extern void ceCheckForInterrupt(void);
 extern sqInt ceContextinstVar(sqInt maybeContext, sqInt slotIndex);
 extern sqInt ceContextinstVarvalue(sqInt maybeMarriedContext, sqInt slotIndex, sqInt anOop);
 extern sqInt ceInterpretMethodFromPICreceiver(sqInt aMethodObj, sqInt rcvr);
@@ -69,6 +70,7 @@ extern void executeCogPICfromLinkedSendWithReceiverandCacheTag(CogMethod *cogPIC
 extern usqInt framePointerAddress(void);
 extern void (*functionPointerForCompiledMethodprimitiveIndexprimitivePropertyFlagsInto(sqInt methodObj, sqInt primitiveIndex, sqInt *flagsPtr))(void);
 extern usqInt instructionPointerAddress(void);
+extern sqInt interpret(void);
 extern int isCogMethodReference(sqInt methodHeader);
 #if LRPCheck
 extern usqInt longRunningPrimitiveStopUsecsAddress(void);
@@ -115,8 +117,6 @@ extern usqInt stackPointerAddress(void);
 extern usqInt startPCOfMethodHeader(sqInt aCompiledMethodHeader);
 extern sqInt startPCOrNilOfLiteralin(sqInt lit, sqInt aMethodObj);
 extern void updateStackZoneReferencesToCompiledCodePreCompaction(void);
-extern void ceCheckForInterrupt(void);
-extern sqInt interpret(void);
 extern usqInt primitiveFunctionPointerAddress(void);
 #if VMInvestigations
 extern void printImporton(sqInt oop, FILE *stream);
@@ -126,36 +126,6 @@ extern void primitiveClosureValueNoContextSwitch(void);
 extern sqInt primitiveFail(void);
 extern void primitiveFullClosureValueNoContextSwitch(void);
 EXPORT(sqInt) primitiveHighResClock(void);
-extern sqInt ceBaseFrameReturn(sqInt returnValue);
-extern sqInt ceOilDeoptimize(sqInt siteIndex);
-extern sqInt ceOilReturnDeopt(sqInt result);
-extern void ceOilTrip(sqInt counterIndex);
-extern sqInt isReadMediatedContextInstVarIndex(sqInt index);
-extern sqInt oilAllocateMetadatanumBytesof(sqInt numLiterals, sqInt numBytes, sqInt aMethodObj);
-extern sqInt oilApiClassisNamed(sqInt aClass, char *aCString);
-extern sqLong oilApiFloatBitsOf(sqInt floatOop);
-extern sqInt oilApiIsSynchronizationMethod(sqInt aMethod);
-extern sqInt oilApiLookupSelectorinClass(sqInt selector, sqInt class);
-extern sqInt oilApiMethodClassOf(sqInt aMethod);
-extern void oilDiscardFramesOf(CogMethod *cogMethod);
-extern sqInt oilFollowForwardedInlinedMethodsOf(sqInt metadata);
-extern void oilFollowForwardedLiteralsOfmethods(sqInt metadata, sqInt followMethods);
-extern sqInt oilHasFramesOf(CogMethod *cogMethod);
-extern sqInt oilHeaderWithLargeContext(sqInt methodHeader);
-extern sqInt oilHeaderWithoutLargeContext(sqInt methodHeader);
-extern void oilInvalidateCogMethodAfterBecome(CogMethod *cogMethod);
-extern sqInt oilIsContextPolygamyAlive(sqInt polygamy);
-extern sqInt oilIsForwardedClassTag(sqInt classTag);
-extern sqInt oilMDCounterof(sqInt field, sqInt metadata);
-extern void oilMDbyteAtput(sqInt metadata, sqInt index, sqInt byte);
-extern sqInt oilMDheader(sqInt metadata, sqInt field);
-extern sqInt oilMDliteralAt(sqInt metadata, sqInt index);
-extern sqInt oilMetadataHasInvalidClassTag(sqInt metadata);
-extern sqInt oilMetadataOfclass(sqInt metadata, sqInt classObj);
-extern sqInt oilMetadatainlines(sqInt metadata, sqInt aMethodObj);
-extern void oilRaiseMaxLiteralCountForCompile(void);
-extern sqInt oilRingallocate(sqInt isColdSites, sqInt allocate);
-extern void oilVoidCogMethod(CogMethod *cogMethod);
 extern void ceScheduleScavenge(void);
 extern sqInt classIndicesFitIn16BitReads(void);
 extern sqInt classSmallFloat(void);
@@ -285,6 +255,7 @@ extern FILE * getTranscript(void);
 extern sqInt highBit(usqInt anUnsignedValue);
 extern sqInt isFullBlockMethod(sqInt aMethodObj);
 extern int isQuickPrimitiveIndex(sqInt anInteger);
+extern int isReadMediatedContextInstVarIndex(sqInt index);
 extern int isWriteMediatedContextInstVarIndex(sqInt index);
 extern sqInt literalofMethod(sqInt offset, sqInt methodPointer);
 extern sqInt longStoreBytecodeForHeader(sqInt methodHeader);
