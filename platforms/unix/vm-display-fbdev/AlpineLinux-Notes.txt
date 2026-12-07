@@ -1,6 +1,11 @@
 These are notes on how to get Cuis (or Squeak) Smalltalk IDEs to
 run in a Framebuffer [No window system] on Alpine Linux
 
+These are OLD instructions and will probably need some adjustments..
+
+[Note: Alpine Linux vs Void Linux: A Technical Decision Guide
+https://gist.github.com/itachi-re/b3680b1f27626c81542b92c858bdf936 ]
+
 =================== Get Alpine Linux
 Example here is from the aarch64 download for the Raspberry Pi
 

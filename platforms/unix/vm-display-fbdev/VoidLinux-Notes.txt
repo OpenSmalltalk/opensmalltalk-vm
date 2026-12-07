@@ -1,0 +1,137 @@
+These are notes on how to get Cuis (or Squeak) Smalltalk IDEs to
+run in a Framebuffer [No window system] on Void Linux
+
+[Note: Alpine Linux vs Void Linux: A Technical Decision Guide
+https://gist.github.com/itachi-re/b3680b1f27626c81542b92c858bdf936 ]
+
+=================== Get Void Linux
+Example here is from the aarch64 download for the Raspberry Pi 5
+
+Download raspi aa4ch64 from
+  https://voidlinux.org/downloads/
+
+I chose the RasPi MUSL Platform Image:
+ https://repo-default.voidlinux.org/live/current/void-rpi-aarch64-musl-20250202.img.xz
+
+After uncompressing (unxz) copy into SD card for RasPi
+ sudo dd if=void-rpi-aarch64-musl-20250202.img of=/dev/sd<?> bs=4M status=progress conv=fsync
+
+Plug into RasPi and boot.  Log in as 'root' password: 'voidlinux'
+
+===================  Setup the Void Linux system
+
+Update root password
+  passwd
+
+[I use Bash shell]
+  useradd -s `which bash` -g whell -G input video <YOU>
+  passwd <YOU>
+
+Now, get required software.
+
+Your friend is 
+  xbps-query -Rs <name>  # e.g. fbdev -> xf86-video-fbdev
+
+Update repos:
+  xbps-install -Su
+  xbps-install -u xbps
+
+Then xbps-install <full-name>
+  git gcc binutils mg make cmake wget
+  xf86-video-fbdev evtest libXrandr-devel fbset libevdev-devel
+  libfreeglut-devel 
+
+At this point you should have framebuffer device /dev/fb0 
+and /dev/input/event? devices.
+
+Use 'evtest' to determine mouse anf keyboard.
+For me: '/dev/input/event4' -> keyboard, & event1 -> mouse
+
+Make sure you can read input devices:
+ chmod a+rw /dev/input/*
+
+Check monitor settings
+  fbset
+
+Change to reboot freambuffer in 32bit depth
+  Add " video=1920x1080-32" to end of /boot/cmsline.txt
+[Use simple text editor.  E.g. ed, mg, nano, vi]
+
+ reboot
+
+===================  Setup <YOU>r user account
+
+Log in as <YOU> & check monitor settings
+ fbset
+
+The last number of 'geometry' line should be 32, NOT 16.
+
+===================  Get your Smalltalk (Cuis shown)
+
+Get (e.g. Cuis) Smalltalk [https://Cuis.st].
+  mkdir Cuis-Smalltalk
+  cd Cuis-Smalltalk
+  git clone --filter=blob:none https://github.com/Cuis-Smalltalk/Cuis-Smalltalk-Dev
+  cd Cuis-Smalltalk-Dev
+  ./clonePackageRepos
+
+[--filter=blob:none because we build own OpenSmalltalk-VM, 
+ so don't download unneeded binaries].
+
+===================  Build OpenSmalltalk-VM for MUSL
+
+Get released OpenSmalltalk-VM to build for MUSL (not libc)
+  cd
+  wget https://github.com/OpenSmalltalk/opensmalltalk-vm/archive/refs/tags/202606270913.tar.gz
+  tar xvfz 202606270913.tar.gz
+
+[Release is NOT a .git repo.  Need to get 2 files from updated repo:
+  platform/Cross/plugins/sqPluginsSCCSVersion.h
+  platform/Cross/vm/sqSCCSVersion.h
+
+This will fix complaint about not invoking scripts/updateSCCSVersions
+]
+
+  cd ~/opensmalltalk-vm-202606270913/building/linux64ARMv8/squeak.cog.spur
+
+Remove CameraPlugin and CroquetPlugin lines from plugins.int
+Remove PseutoTTYPlugin from plugins.ext
+
+  cd build
+
+Edit mvm to enable -DMUSL by adding this to CFLAGS (near end of file, inside ""s)
+
+  ./mvm
+clean? y
+  sudo make install
+[cd to products/sq*/lib/squeak/7*
+ libtool --finish `pwd`
+]
+  
+If you now try spur64 --version, you will find no libc.
+As root, edit the /usr/local/bin/spur64 script
+and update the LIBC-SO line:
+  LIBC_SO=/usr/lib/libc.so 
+
+===================  Customize your ".bashrc" file
+;; To allow    'squeak <image>"
+;; rather than 'squeak -vm-display-fbdev -fbdev /dev/fb0 <image>'
+export SQUEAK_VM=display-fbdev
+export SQUEAK_FBDEV=/dev/fb0
+export SQUEAK_MSDEV=/dev/input/event1
+export SQUEAK_KBDEV=/dev/input/event4
+
+=================== Almost there !
+;; Try it out!
+> spur64 Cuis-Smalltalk/Cuis-Smalltalk-Dev/CuisImage/Cuis7.*.image
+
+*** Note that the VectorEnginePlugin is selected only if the plugin
+*** has the right version AND your display has a 32 bit depth.
+*** If you select a Morph but the halo lacks the blue "Change Scale"
+*** handle on the right side, you are using the BitBltCanvas.
+*** In a Workspace, try
+***	MorphicCanvas activeSubclass: VectorCanvas.
+*** Then check `MorphicCanvas activeSubclass.`
+*** Correct as required.
+
+		=== E O F ===

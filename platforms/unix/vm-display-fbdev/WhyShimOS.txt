@@ -1,0 +1,18 @@
+You can manage disk blocks directly, so why use a file system?
+
+Because this is not my area of expertise and not where I want to spend my time.
+
+Likewise, rather than dealing with interrupts and device drivers,
+using a small, "shim" OS and OpenSmalltalk-VM is more quickly
+portable to run Smalltalk.
+
+Alpine Linux and Void Linux are both very lightweight and I can 
+run Cuis Smalltalk (or Squeak!) in a FrameBuffer.
+
+Note: Alpine Linux vs Void Linux: A Technical Decision Guide
+https://gist.github.com/itachi-re/b3680b1f27626c81542b92c858bdf936
+
+[Note also vm-disaplay-qnxScreen for the QNX microkernel OS]
+
+-Ken.Dickey@Whidbey.COM
+
