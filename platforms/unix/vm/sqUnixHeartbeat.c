@@ -15,6 +15,15 @@
 *
 *****************************************************************************/
 
+/* Phase 4: Adaptive heartbeat for idle CPU optimization (JMM-619).
+ *
+ * When the main VM thread is idle (sleeping in ioRelinquishProcessorForMicroseconds),
+ * the heartbeat thread backs off to a longer interval since nothing needs
+ * preempting.  When the main thread is running Smalltalk code, the heartbeat
+ * runs at full speed for accurate clocks and timely preemption.
+ */
+volatile int mainThreadIsIdle = 0;
+
 #if ITIMER_HEARTBEAT
 # if VM_TICKER
 #   include "sqUnixITimerTickerHeartbeat.c"
@@ -49,15 +58,6 @@ static usqLong utcStartMicroseconds; /* for the ioMSecs clock. */
 static sqLong vmGMTOffset = 0;
 static usqLong frequencyMeasureStart = 0;
 static unsigned long heartbeats;
-
-/* Phase 4: Adaptive heartbeat for idle CPU optimization (JMM-619).
- *
- * When the main VM thread is idle (sleeping in ioRelinquishProcessorForMicroseconds),
- * the heartbeat thread backs off to a longer interval since nothing needs
- * preempting.  When the main thread is running Smalltalk code, the heartbeat
- * runs at full speed for accurate clocks and timely preemption.
- */
-volatile int mainThreadIsIdle = 0;
 
 #if !defined(IDLE_BEAT_MS)
 # define IDLE_BEAT_MS 50
