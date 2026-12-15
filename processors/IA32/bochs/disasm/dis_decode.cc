@@ -126,7 +126,11 @@ x86_insn disassembler::decode(bx_bool is_32, bx_bool is_64, bx_address base, bx_
         continue;
 
       case 0x67:     // address size override
+#if COG
+        if (!is_64) insn.as_32 = is_32;
+#else
         if (!is_64) insn.as_32 = !is_32;
+#endif
         insn.as_64 = 0;
         rex_prefix = 0;
         continue;

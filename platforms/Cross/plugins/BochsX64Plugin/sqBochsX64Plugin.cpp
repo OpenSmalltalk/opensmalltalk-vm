@@ -243,7 +243,6 @@ resetSegmentRegisters(uintptr_t byteSize, uintptr_t minWriteMaxExecAddr)
 				void *memory, uintptr_t byteSize, int printAddress)
 	{
 		extern int printInstructionBytes;
-		BX_CPU_C *anx64 = (BX_CPU_C *)cpu;
 
 		Bit8u  instr_buf[16];
 		size_t i = 0;
@@ -265,9 +264,10 @@ resetSegmentRegisters(uintptr_t byteSize, uintptr_t minWriteMaxExecAddr)
 			syntax_set = 1;
 		}
 		unsigned isize = bx_disassemble.disasm(
-							anx64->sregs[BX_SEG_REG_CS].cache.u.segment.d_b,
-							anx64->sregs[BX_SEG_REG_CS].cache.u.segment.l,
-							anx64->get_segment_base(BX_SEG_REG_CS), laddr,
+							1, // is_32
+							1, // is_64
+							0, // CS segment base
+							laddr,
 							instr_buf,
 							bochs_log + i);
 		if (printInstructionBytes) {
