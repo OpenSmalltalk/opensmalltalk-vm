@@ -132,6 +132,12 @@ sqInt ioSetCursorARGB(sqInt cursorBitsIndex, sqInt extentX, sqInt extentY, sqInt
 #if COGVM
 extern int osCogStackPageHeadroom(void);
 extern void reportMinimumUnusedHeadroom(void);
+# if __STDC_VERSION__ >= 202311L
+#	include <stdbit.h>
+#	define bitCount(n) stdc_count_ones(n)
+# else
+#	define bitCount(n) __builtin_popcount(n) // clang, gcc
+# endif
 #endif
 
 /* Thread support for thread-safe signalSemaphoreWithIndex and/or the COGMTVM */

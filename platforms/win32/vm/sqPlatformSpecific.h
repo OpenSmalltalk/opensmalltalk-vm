@@ -118,6 +118,14 @@ error "Not Win32 or Win64!"
 #if COGVM
 extern int osCogStackPageHeadroom(void);
 extern void reportMinimumUnusedHeadroom(void);
+# if __STDC_VERSION__ >= 202311L
+#	include <stdbit.h>
+#	define bitCount(n) stdc_count_ones(n)
+# elif _MSC_VER
+#	define bitCount(n) __popcount(n) // clang, gcc
+# else
+#	define bitCount(n) __builtin_popcount(n) // clang, gcc
+# endif
 #endif
 
 /* Thread support for thread-safe signalSemaphoreWithIndex and/or the COGMTVM */

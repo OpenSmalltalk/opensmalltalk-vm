@@ -47,6 +47,16 @@ extern void sqError(const char *errorMessage);
 #endif
 
 
+#if COG // ARMv5 uses this
+# if __STDC_VERSION__ >= 202311L
+#	include <stdbit.h>
+#	define bitCount(n) stdc_count_ones(n)
+# elif _MSC_VER
+#	define bitCount(n) __popcount(n) // clang, gcc
+# else
+#	define bitCount(n) __builtin_popcount(n) // clang, gcc
+# endif
+#endif
 
 /*
 #define messagePrintf sqMessagePrintf

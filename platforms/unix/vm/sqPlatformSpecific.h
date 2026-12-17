@@ -104,6 +104,13 @@ extern void sqFilenameFromString(char *uxName, sqInt stNameIndex, int sqNameLeng
 
 #include <unistd.h> /* for declaration of ftruncate */
 
+#if __STDC_VERSION__ >= 202311L
+# include <stdbit.h>
+# define bitCount(n) stdc_count_ones(n)
+#else
+# define bitCount(n) __builtin_popcount(n) // clang, gcc
+#endif
+
 #undef	sqFTruncate
 /* sqFTruncate should return 0 on success, ftruncate does also */
 #define	sqFTruncate(f,o) ftruncate(fileno(f), o)
