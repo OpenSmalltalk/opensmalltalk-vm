@@ -62,10 +62,10 @@ jobs:
           - debug
           - assert
         include:
-          - arch: linux64x64
-            flavor: squeak.sista.spur
-            heartbeat: threaded
-            mode: fast
+          #- arch: linux64x64 sista builds are effectively obsolete given oil
+          #  flavor: squeak.sista.spur
+          #  heartbeat: threaded
+          #  mode: fast
           - arch: linux32x86
             flavor: squeak.sista.spur
             heartbeat: threaded
@@ -79,7 +79,7 @@ jobs:
             flavor: squeak.stack.spur
             heartbeat: threaded
             mode: fast
-          # squeak.oil.spur is 64-bit only and not prepared for itimer
+          # squeak.oil.spur is other than x86 only and not prepared for itimer
           - arch: linux64x64
             flavor: squeak.oil.spur
             heartbeat: threaded

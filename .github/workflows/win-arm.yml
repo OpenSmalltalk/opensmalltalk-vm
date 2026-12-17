@@ -51,7 +51,8 @@ jobs:
         flavor:
           - squeak.cog.spur
           - squeak.stack.spur
-          - squeak.sista.spur
+          # - squeak.sista.spur
+          - squeak.oil.spur
         mode:
           - fast
           - debug
