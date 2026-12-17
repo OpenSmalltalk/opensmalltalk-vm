@@ -31,7 +31,7 @@
 
 void OpenURL(char *url) {
 	// Open a browser on the given URL.
-#ifdef I_REALLY_DONT_CARE_HOW_UNSAFE_THIS_IS
+#if I_REALLY_DONT_CARE_HOW_UNSAFE_THIS_IS
 	char cmd[1000] = "xdg-open ";
  	strcat( cmd, url); 
  	system(cmd);
