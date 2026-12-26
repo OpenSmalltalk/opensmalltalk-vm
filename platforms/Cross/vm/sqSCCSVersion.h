@@ -140,6 +140,9 @@ revisionShortHash() { return "?"; }
 static char *sourceVersion = 0;
 
 static char *
+sourceVersionString(char separator);
+
+static char *
 sourceVersionString(char separator)
 {
 	if (!sourceVersion) {
