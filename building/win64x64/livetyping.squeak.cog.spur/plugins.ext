@@ -7,11 +7,11 @@ Squeak3D \
 SqueakFFIPrims \
 SqueakSSL \
 UUIDPlugin \
-Win32OSProcessPlugin \
 DESPlugin \
 MD5Plugin \
 SHA2Plugin \
 VectorEnginePlugin
+#Win32OSProcessPlugin \
 #BochsX64Plugin \
 #BochsIA32Plugin \
 #GdbARMPlugin \
