@@ -2,6 +2,7 @@
 # Component Manager, which was deprecated in 10.8 and no longer seems available.
 # To get the code to link we therefore have to use -undefined dynamic_lookup
 
-EXTRALIBS:=-undefined dynamic_lookup -framework AudioToolbox -framework CoreAudio -framework QuickTime
+EXTRALIBS:=-framework CoreMIDI -framework AudioToolbox -framework CoreFoundation
 
 include ../common/Makefile.plugin
+
