@@ -38,12 +38,12 @@ jobs:
       HEARTBEAT: threaded # linux only; no itimer here
     steps:
       - name: Checkout files
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         # with:
         #   ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'refs/heads/Cog'}}
 
       # - name: Restore build cache
-      #   uses: actions/cache@v3
+      #   uses: actions/cache@v5
       #   with:
       #     path: .thirdparty-cache
       #     key: ${{ startsWith(matrix.arch.name, 'win') && 'thirdparty-cache-win' || startsWith(matrix.arch.name, 'linux') && 'thirdparty-cache-linux' || 'thirdparty-cache-macos' }}
@@ -60,7 +60,7 @@ jobs:
           release: false # use existing MSYS2 installation
           update: false # faster builds
           cache: true
-          install: git base make
+          install: git base make perl
 
       - name: Build VM (Linux)
         if: startsWith(matrix.arch.name, 'linux')
@@ -81,7 +81,7 @@ jobs:
         run: ./deploy/pack-vm.sh
 
       - name: Store artifact w/ revision
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ env.ASSET_NAME }}_${{ env.ASSET_REVISION }}
           path: products/${{ env.ASSET_NAME }}.${{ env.ASSET_EXTENSION }}
