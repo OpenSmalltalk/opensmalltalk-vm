@@ -9,6 +9,7 @@ mvm eol=lf
 mvm_configure eol=lf
 mvm_configure_variant eol=lf
 *.sh eol=lf
-sq*SCCSVersion.h filter=RevDateURL ident
+platforms/Cross/vm/sqSCCSVersion.h export-subst
+platforms/Cross/plugins/sqPluginsSCCSVersion.h export-subst
 *.changes -diff
 *.sources -diff
