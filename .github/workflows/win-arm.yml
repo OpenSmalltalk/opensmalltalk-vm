@@ -92,7 +92,7 @@ jobs:
           release: true # no MSYS2 installed in ARM64 runners
           update: false # faster?
           cache: true
-          install: git base make
+          install: git base make perl
 
       - name: Build VM
         shell: msys2 {0} #bash
