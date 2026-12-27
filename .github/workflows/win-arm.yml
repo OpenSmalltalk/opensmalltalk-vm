@@ -79,7 +79,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: .thirdparty-cache
-          key: thirdparty-cache-${{ matrix.arch.name }}-${{ matrix.flavor }}
+          key: thirdparty-cache-${{ matrix.arch }}-${{ matrix.flavor }}
 
       # - name: Setup tmate debugging session
         # uses: mxschmitt/action-tmate@v3
