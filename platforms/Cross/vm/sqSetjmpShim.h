@@ -32,7 +32,7 @@
 
 #include <setjmp.h>
 
-#if defined(_MSC_VER)
+#if defined(_MSC_VER) && !defined(__clang__)
  /* using setjmp and longjmp should be safe if compiling with MSVC
     However cointerp.c is using UNIX _longjmp directly, so workaround it */
 #  define _longjmp(env, val) longjmp((env), (val))
