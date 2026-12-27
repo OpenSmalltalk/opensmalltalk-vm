@@ -68,7 +68,7 @@ jobs:
       DEBIAN_FRONTEND: noninteractive  # for container
     steps:
       - name: Checkout files
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         # with:
         #   ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'refs/heads/Cog'}}
 
@@ -76,7 +76,7 @@ jobs:
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Restore build cache
-        uses: actions/cache@v3
+        uses: actions/cache@v5
         with:
           path: .thirdparty-cache
           key: thirdparty-cache-${{ matrix.os.name }}-${{ matrix.arch }}-${{ matrix.flavor }}
@@ -97,7 +97,7 @@ jobs:
         run: ./deploy/pack-vm.sh
 
       - name: Store artifact w/ revision
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ env.ASSET_NAME }}_${{ env.ASSET_REVISION }}
           path: ${{ env.PRODUCTS_PATH }}/${{ env.ASSET_NAME }}.${{ env.ASSET_EXTENSION }}
