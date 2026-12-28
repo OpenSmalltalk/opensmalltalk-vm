@@ -9,6 +9,7 @@ CroquetPlugin \
 GdbARMPlugin \
 GdbARMv8Plugin \
 Mpeg3Plugin \
+MIDIPlugin \
 SqueakFFIPrims \
 Squeak3D \
 SqueakSSL \
@@ -19,7 +20,6 @@ SHA2Plugin \
 VectorEnginePlugin \
 # Not working because of deprecated functionality \
 # Not working because no 64-bit QuickTime \
-# MIDIPlugin \
 # not working (because of Cocoa vs Carbon): \
 # QuicktimePlugin \
 # JoystickTabletPlugin
