@@ -41,6 +41,7 @@
 #    if !__OpenBSD__
 #       if !__QNX__
 #	include <sys/prctl.h>
+#	include <sys/statvfs.h>
 #		endif
 #    endif
 # endif
@@ -232,6 +233,23 @@ extern char  *exeName;
 		exit(0666);
 	}
 	shm_unlink(path);
+#if __linux__
+	/* shm_open creates the file in /dev/shm. Some systems, such as Docker
+	 * containers, mount /dev/shm with the noexec option, which forbids
+	 * executing code mapped from its files, so the code zone could not run.
+	 * There, create the file in memory instead.
+	 */
+	struct statvfs fs;
+	if (fstatvfs(fd, &fs) == 0 && (fs.f_flag & ST_NOEXEC)) {
+		int memfd = memfd_create(path, MFD_CLOEXEC);
+		if (memfd == -1)
+			perror("memory_alias_map: memfd_create");
+		else {
+			close(fd);
+			fd = memfd;
+		}
+	}
+#endif
 	ftruncate(fd, size);
 	for (int i = 0; i < naddr; i++) {
 		addrs[i] = mmap(addrs[i], size, PROT_READ | PROT_WRITE,

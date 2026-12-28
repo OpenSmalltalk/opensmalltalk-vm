@@ -1,0 +1,2 @@
+#!/bin/sh
+exec tini -s -- /opt/osvm/squeak -vm-display-null -vm-sound-null "$@"

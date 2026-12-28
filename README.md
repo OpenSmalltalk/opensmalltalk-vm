@@ -29,6 +29,11 @@ commit *without* triggering a build, for example if you were to only edit this
 documentation, then if you add **[ci skip]** somewhere in your commit message, 
 no workflow run will be started for that commit.
 
+### Docker
+
+The Linux VMs are also published as a Docker image. See
+[deploy/docker/README.md](deploy/docker/README.md).
+
 ### Important notice for Developers:
 We rely on source file substitutions in the src tree, specifically,
 any sq*SCCSVersion.h files anywhere in the tree are processed to replace
