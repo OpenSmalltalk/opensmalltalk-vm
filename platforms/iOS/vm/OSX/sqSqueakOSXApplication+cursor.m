@@ -65,48 +65,52 @@ BOOL browserActiveAndDrawingContextOkAndInFullScreenMode(void);
 		return;
 	@autoreleasepool {
 	 
-	NSBitmapImageRep *bitmap= AUTORELEASEOBJ([[NSBitmapImageRep alloc]
-			 initWithBitmapDataPlanes:  NULL pixelsWide: 16 pixelsHigh: 16
-			 bitsPerSample: 1 samplesPerPixel: 2
-			 hasAlpha: YES isPlanar: YES
-			 colorSpaceName: NSCalibratedWhiteColorSpace
-			 bytesPerRow: 2
-			 bitsPerPixel: 0]);
+		NSBitmapImageRep *bitmap= AUTORELEASEOBJ([[NSBitmapImageRep alloc]
+				 initWithBitmapDataPlanes:  NULL pixelsWide: 16 pixelsHigh: 16
+				 bitsPerSample: 1 samplesPerPixel: 2
+				 hasAlpha: YES isPlanar: YES
+				 colorSpaceName: NSCalibratedWhiteColorSpace
+				 bytesPerRow: 2
+				 bitsPerPixel: 0]);
 
-	unsigned char *planes[5];
-	[bitmap getBitmapDataPlanes:planes];
+		unsigned char *planes[5];
+		[bitmap getBitmapDataPlanes:planes];
 
-	unsigned char *data = planes[0];
-	unsigned char *mask = planes[1];
+		unsigned char *data = planes[0];
+		unsigned char *mask = planes[1];
 
-	for (int i = 0; i < 16; ++i) {
-		unsigned int word= ((unsigned int *)pointerForOop(cursorBitsIndex))[i];
-		data[i*2 + 0]= 0xFF ^ ((word >> 24) & 0xFF);
-		data[i*2 + 1]= 0xFF ^ ((word >> 16) & 0xFF);
-		
-		if (cursorMaskIndex)
-			word= ((unsigned int *)pointerForOop(cursorMaskIndex))[i];
-		else 
-			word = 0xFFFFFFFF;
+		for (int i = 0; i < 16; ++i) {
+			unsigned int word= ((unsigned int *)pointerForOop(cursorBitsIndex))[i];
+			data[i*2 + 0]= 0xFF ^ ((word >> 24) & 0xFF);
+			data[i*2 + 1]= 0xFF ^ ((word >> 16) & 0xFF);
+			
+			if (cursorMaskIndex)
+				word= ((unsigned int *)pointerForOop(cursorMaskIndex))[i];
+			else
+				word = 0xFFFFFFFF;
 
-		mask[i*2 + 0]= (word >> 24) & 0xFF;
-		mask[i*2 + 1]= (word >> 16) & 0xFF;
-	}
+			mask[i*2 + 0]= (word >> 24) & 0xFF;
+			mask[i*2 + 1]= (word >> 16) & 0xFF;
+		}
 
-	NSImage *image = AUTORELEASEOBJ([[NSImage alloc] init]);
-	[image addRepresentation: bitmap];
+		NSImage *image = AUTORELEASEOBJ([[NSImage alloc] init]);
+		[image addRepresentation: bitmap];
 
-	NSPoint hotSpot= { -offsetX, -offsetY };
-	self.squeakCursor = AUTORELEASEOBJ([[NSCursor alloc] initWithImage: image hotSpot: hotSpot]);
-
-	if (!gSqueakHeadless || browserActiveAndDrawingContextOkAndInFullScreenMode())
-		[gDelegateApp runBlockAsyncOnMainThread:^{
+		NSPoint hotSpot= { -offsetX, -offsetY };
+		NSCursor *cursor = AUTORELEASEOBJ([[NSCursor alloc] initWithImage: image hotSpot: hotSpot]);
+	
+		if (!gSqueakHeadless || browserActiveAndDrawingContextOkAndInFullScreenMode()) {
+			RETAINOBJ(cursor);	/* prevent release until run on main thread finishes */
+			[gDelegateApp runBlockAsyncOnMainThread:^{
+				self.squeakCursor = cursor;
 				@try {
-					[self.squeakCursor set];
+					[cursor set];
 				}
 				@catch (NSException *exception) {
 				}
+				RELEASEOBJ(cursor);	/* OK, can release now */
 			}];
+		}
 	}
 }
 
@@ -140,8 +144,17 @@ BOOL browserActiveAndDrawingContextOkAndInFullScreenMode(void);
 		NSImage  *image= AUTORELEASEOBJ([[NSImage alloc] init]);
 		[image addRepresentation: bitmap];
 		NSPoint hotSpot= { -offsetX, -offsetY };
-		self.squeakCursor = AUTORELEASEOBJ([[NSCursor alloc] initWithImage: image hotSpot: hotSpot]);
-		[gDelegateApp runBlockAsyncOnMainThread:^{ [self.squeakCursor set]; }];
+		NSCursor *cursor = AUTORELEASEOBJ([[NSCursor alloc] initWithImage: image hotSpot: hotSpot]);
+		RETAINOBJ(cursor);	/* prevent release until the main thread run */
+		[gDelegateApp runBlockAsyncOnMainThread:^{
+			self.squeakCursor = cursor;
+			@try {
+				[cursor set];
+			}
+			@catch (NSException *exception) {
+			}
+			RELEASEOBJ(cursor);
+		}];
 	}
 	return 1;
 }
