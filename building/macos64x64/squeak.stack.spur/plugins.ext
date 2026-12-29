@@ -5,6 +5,7 @@ CameraPlugin \
 ClipboardExtendedPlugin \
 CroquetPlugin \
 Mpeg3Plugin \
+MIDIPlugin \
 SqueakFFIPrims \
 Squeak3D \
 SqueakSSL \
@@ -14,7 +15,6 @@ MD5Plugin \
 SHA2Plugin \
 VectorEnginePlugin \
 # Not working because no 64-bit QuickTime \
-# MIDIPlugin \
 # not working (because of Cocoa vs Carbon): \
 # QuicktimePlugin \
 # JoystickTabletPlugin
