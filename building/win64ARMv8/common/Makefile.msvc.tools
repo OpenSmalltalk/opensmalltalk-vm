@@ -10,8 +10,8 @@
 
 # Overridable location of the Cygwin installation Cygwin Bin Directory
 CBD=c:/cygwin64/bin
-CBD64=c:/cygwin64/usr/x86_64-w64-mingw32/bin
-CBD32=c:/cygwin64/usr/i686-w64-mingw32/bin
+CBD64=c:/cygwin64/usr/aarch64-w64-mingw32/bin
+#CBD32=c:/cygwin64/usr/i686-w64-mingw32/bin
 
 #############################################################################
 # C compiler settings (MSVC 2017 Community Edition)

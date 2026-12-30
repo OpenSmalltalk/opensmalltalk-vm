@@ -17,7 +17,7 @@ include ../common/Makefile.tools.defs
 POINTER_MODEL:=-DLLP64=1
 DEFS:=$(POINTER_MODEL) $(DEFS)
 
-# Make all setjmp/longjmp varieties to our _setjmp/_longjmp in _setjmp-x64.asm
+# Make all setjmp/longjmp varieties to our _setjmp/_longjmp in _setjmp-arm64.asm
 JMPDEFS:=-Dsetjmp=_setjmp -Dlongjmp=_longjmp -D_siglongjmp=_longjmp
 DEFS:= $(JMPDEFS) $(DEFS) 
 
