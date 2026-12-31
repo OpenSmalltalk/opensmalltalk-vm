@@ -233,7 +233,7 @@ typedef struct VirtualMachine {
 
 #if VM_PROXY_MINOR > 5
 	sqInt (*isArray)(sqInt oop);
-	void (*forceInterruptCheck)(void);
+	sqInt (*forceInterruptCheck)(void);
 #endif
 
 #if VM_PROXY_MINOR > 6
@@ -534,7 +534,7 @@ sqInt superclassOf(sqInt classPointer);
 unsigned int ioMicroMSecs(void);
 usqLong  ioUTCMicroseconds(void);
 usqLong  ioUTCMicrosecondsNow(void);
-void forceInterruptCheck(void);
+sqInt forceInterruptCheck(void);
 sqInt getThisSessionID(void);
 sqInt ioFilenamefromStringofLengthresolveAliases(char* aCharBuffer, char* filenameIndex, sqInt filenameLength, sqInt resolveFlag);
 sqInt vmEndianness(void);	

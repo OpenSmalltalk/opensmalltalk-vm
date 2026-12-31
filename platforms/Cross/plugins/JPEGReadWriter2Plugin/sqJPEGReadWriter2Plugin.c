@@ -64,7 +64,7 @@ primJPEGWriteImageonByteArrayformqualityprogressiveJPEGerrorMgrWriteScanlines(
 	pjerr->setjmp_buffer = &jb;
 	pjerr->pub.error_exit = error_exit;
 
-	if (!_setjmp(jb)) {
+	if (!setjmp(jb)) {
 		jpeg_create_compress(pcinfo);
 		jpeg_mem_dest(pcinfo, destination, destinationSizePtr);
 
@@ -158,7 +158,7 @@ primJPEGReadImagefromByteArrayonFormdoDitheringerrorMgrReadScanlines(
 	pjerr->setjmp_buffer = &jb;
 	pjerr->pub.error_exit = error_exit;
 
-	if (_setjmp(jb)) {
+	if (setjmp(jb)) {
 		jpeg_destroy_decompress(pcinfo);
 		ok = 0;
 	}
@@ -305,7 +305,7 @@ primJPEGReadHeaderfromByteArraysizeerrorMgrReadHeader(
 	pjerr->setjmp_buffer = &jb;
 	pjerr->pub.error_exit = error_exit;
 
-	if (_setjmp(jb)) {
+	if (setjmp(jb)) {
 		jpeg_destroy_decompress(pcinfo);
 		return;
 	}
@@ -323,5 +323,5 @@ void
 error_exit (j_common_ptr cinfo)
 {
   /* cinfo->err really points to a error_mgr2 struct, so coerce the pointer */
-  _longjmp(*((error_ptr2)(cinfo->err))->setjmp_buffer, 1);
+  longjmp(*((error_ptr2)(cinfo->err))->setjmp_buffer, 1);
 }

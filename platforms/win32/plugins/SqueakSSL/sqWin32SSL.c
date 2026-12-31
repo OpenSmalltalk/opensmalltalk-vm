@@ -299,7 +299,7 @@ static int sqExtractPeerName(sqSSL *ssl) {
 
 	if (ssl->loglevel)
 #if _UNICODE
-		wprintf(L"sqExtractPeerName: Peer name is %s\n", ssl->peerName);
+		wprintf(L"sqExtractPeerName: Peer name is %s\n", tmpBuf);
 #else
 		printf("sqExtractPeerName: Peer name is %s\n", ssl->peerName);
 #endif

@@ -28,6 +28,11 @@ EXPORT(void) error(const char *);
 EXPORT(void) warning(const char *);
 EXPORT(void) warningat(const char *,int);
 EXPORT(void) warninginat(const char *, const char *,int);
+#elif defined(EXPORT)
+void error(const char*);
+EXPORT(void) warning(const char*);
+EXPORT(void) warningat(const char*, int);
+EXPORT(void) warninginat(const char*, const char*, int);
 #else
 void error(const char *);
 void warning(const char *);

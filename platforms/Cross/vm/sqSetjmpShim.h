@@ -32,6 +32,11 @@
 
 #include <setjmp.h>
 
+#if defined(_MSC_VER) && !defined(__clang__)
+ /* using setjmp and longjmp should be safe if compiling with MSVC
+    However cointerp.c is using UNIX _longjmp directly, so workaround it */
+#  define _longjmp(env, val) longjmp((env), (val))
+#else
 /* Use the most minimal setjmp/longjmp pair available; unix signal(3) handling
  * intentionally avoided. On win64 to avoid crashes when unwinding the stack in
  * Kernel32's longjmp use the pairs in platforms/win32/misc/_setjmp-???.asm.
@@ -44,7 +49,7 @@
 #define longjmp(b,v) _longjmp(b,v)
 
 #if defined(_WIN32) || defined(_WIN64)
-// Windows clang redeclares _setjmp so provide an alternative
+/* Windows clang redeclares _setjmp so provide an alternative */
 # define _setjmp(b) _setjmp0(b)
 # if defined(__GNUC__) || defined(__clang__)
 int __attribute__((__nothrow__,__returns_twice__)) __cdecl _setjmp0(jmp_buf jb);
@@ -53,6 +58,7 @@ void __attribute__((_Noreturn)) __cdecl _longjmp(jmp_buf jb,int v);
 int  __cdecl _setjmp0(jmp_buf jb);
 void __declspec(noreturn) __cdecl _longjmp(jmp_buf jb,int v);
 # endif
-#endif // _WIN32 || _WIN64
+#endif /* _WIN32 || _WIN64 */
+#endif /* _MSC_VER */
 
-#endif // __SETJMP_SHIM
+#endif /* __SETJMP_SHIM */
