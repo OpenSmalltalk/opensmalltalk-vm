@@ -10,6 +10,5 @@ UUIDPlugin \
 DESPlugin \
 MD5Plugin \
 SHA2Plugin \
+Win32OSProcessPlugin \
 VectorEnginePlugin
-#Win32OSProcessPlugin \
-
